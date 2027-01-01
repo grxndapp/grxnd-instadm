@@ -1,6 +1,5 @@
-/** Where the link in a DM goes. Change these to send people somewhere else. */
-export const IPHONE_LINK = "https://apps.apple.com/gb/app/grxnd/id6850541230";
-export const OTHER_LINK = "https://www.grxnd.app";
+/** Where the link in a DM goes: the page with the App Store button. Change it to send people somewhere else. */
+export const DOWNLOAD_PAGE = "https://www.grxnd.app/download";
 
 /** Shown on the privacy page, which Meta asks for. */
 export const CONTACT_EMAIL = "grxndapp@gmail.com";
@@ -15,5 +14,5 @@ export function appUrl () {
 /** The link that goes in a DM. On your own computer it skips this app, because nobody else can open localhost. */
 export function dmLink (slug: string) {
    const url = appUrl();
-   return url.startsWith("http://localhost") ? OTHER_LINK : `${url}/go/${slug}`;
+   return url.startsWith("http://localhost") ? DOWNLOAD_PAGE : `${url}/go/${slug}`;
 }

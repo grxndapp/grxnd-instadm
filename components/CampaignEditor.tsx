@@ -67,7 +67,7 @@ export default function CampaignEditor ({ campaign, url, onDone }: { campaign?: 
          <div className="field">
             <label htmlFor="message">Send them this DM</label>
             <textarea id="message" rows={5} value={message} onChange={e => setMessage(e.target.value)} />
-            <span className="grey small">{LINK} turns into a link that opens the App Store on iPhones and the website on everything else. This is how it will look:</span>
+            <span className="grey small">{LINK} turns into a link that opens the Grxnd download page. This is how it will look:</span>
             <div className="bubble">{buildMessage(message, `${url}/go/${campaign?.slug ?? "your-link"}`)}</div>
          </div>
 

@@ -47,6 +47,7 @@ export default function Dashboard ({ account, campaigns, replies, url, verifyTok
       if (!result?.ok) return toast.error(result?.error ?? "Something went wrong. Please try again.");
       const { ok, problem, sent, failed } = result.data;
       if (!ok) return toast.error(problem);
+      if (!sent && !failed) return toast("Nobody new to message. Each person gets each auto DM once.");
       toast.success(`Sent ${sent} ${plural(sent, "DM")}${failed ? `. ${failed} didn't send` : ""}`);
    }
 
@@ -85,7 +86,7 @@ export default function Dashboard ({ account, campaigns, replies, url, verifyTok
             </details>
             <details className="small">
                <summary>DMs not sending by themselves?</summary>
-               <p>Instagram may not send alerts until Meta has reviewed your app. You don&apos;t have to wait for that. Make a free timer at <a href="https://cron-job.org" target="_blank" rel="noreferrer">cron-job.org</a> that opens this address every 5 minutes. Keep the address private.</p>
+               <p>Instagram may not send alerts until Meta has reviewed your app. You don&apos;t have to wait for that. Make a free timer at <a href="https://cron-job.org" target="_blank" rel="noreferrer">cron-job.org</a> that opens this address every 15 minutes. Keep the address private.</p>
                <Copy text={`${url}/api/check?key=${checkKey}`} />
             </details>
          </section>

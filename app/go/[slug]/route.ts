@@ -1,8 +1,8 @@
 import { after, NextResponse } from "next/server";
-import { IPHONE_LINK, OTHER_LINK } from "@/lib/config";
+import { DOWNLOAD_PAGE } from "@/lib/config";
 import { query } from "@/lib/db";
 
-/** The link in a DM. iPhones go to the App Store, everything else to the website. It works even if the database is down. */
+/** The link in a DM. It counts the tap, then opens the download page. It works even if the database is down. */
 export async function GET (request: Request, { params }: { params: Promise<{ slug: string }> }) {
    const { slug } = await params;
    const device = request.headers.get("user-agent") ?? "";
@@ -13,7 +13,7 @@ export async function GET (request: Request, { params }: { params: Promise<{ slu
          .catch(err => console.error("[go]", err instanceof Error ? err.message : err)));
    }
 
-   const response = NextResponse.redirect(/iPhone|iPod/.test(device) ? IPHONE_LINK : OTHER_LINK, 307);
+   const response = NextResponse.redirect(DOWNLOAD_PAGE, 307);
    response.headers.set("Cache-Control", "no-store");
    return response;
 }

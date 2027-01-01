@@ -84,6 +84,10 @@ export async function deleteCampaign (id: string) {
    return run(async () => { await query("delete from campaigns where id = $1", [id]); });
 }
 
+/** The button reads every recent post again, even one whose number of comments hasn't changed. */
 export async function checkNow () {
-   return run(checkComments);
+   return run(async () => {
+      await readEverythingAgain();
+      return checkComments();
+   });
 }

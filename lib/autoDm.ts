@@ -9,7 +9,7 @@ import { type Account, getSettings, keepFollowing, noteDeadKey, readAccount } fr
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const MAX_ATTEMPTS = 3;
-/** Instagram allows 750 an hour. A check every 5 minutes stays under it. */
+/** Instagram allows 750 an hour. A check every 15 minutes stays under it, and lets a free Neon database sleep in between. */
 const MAX_SENDS_PER_CHECK = 50;
 const MAX_COMMENT_PAGES = 10;
 /** Free timers give up waiting after 30 seconds. Whatever is left is done by the next check. */
