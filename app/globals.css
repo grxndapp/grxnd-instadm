@@ -1,0 +1,118 @@
+/* The same colours, cards and buttons as Grxnd. */
+:root {
+   --accent: #1121ff;
+   --accent-10: rgba(17, 33, 255, 0.1);
+   --accent-30: rgba(17, 33, 255, 0.3);
+   --grey: #6b6b6b;
+   --red: #e42d2d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #dfe1ff; }
+
+body {
+   min-height: 100vh;
+   font-family: var(--mona), ui-sans-serif, system-ui, sans-serif;
+   line-height: 1.5;
+   color: #0a0a0a;
+   background: linear-gradient(#f4f5ff, #dfe1ff) fixed;
+   -webkit-font-smoothing: antialiased;
+}
+
+main { width: 100%; max-width: 760px; margin: 0 auto; padding: 30px 20px 80px; display: flex; flex-direction: column; gap: 12px; }
+
+h1, h2 { line-height: 1.2; background: linear-gradient(#3643d8, #1a2292); background-clip: text; color: transparent; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.25rem; }
+a { color: var(--accent); }
+
+.grey { color: var(--grey); }
+.small { font-size: 0.875rem; }
+.problem { color: var(--red); font-weight: 600; }
+.number { color: var(--accent); }
+
+.card {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   padding: 22px 25px;
+   border: 1px solid var(--accent-10);
+   border-radius: 30px;
+   background: white;
+   box-shadow: rgba(0, 37, 160, 0.11) 0 2px 4px;
+}
+.card.paused { opacity: 0.65; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row.apart { justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { border-radius: 10px; }
+
+button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   width: fit-content;
+   padding: 12px 20px;
+   border: none;
+   border-radius: 14px;
+   font: inherit;
+   font-size: 0.95rem;
+   color: white;
+   background: var(--accent);
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.096);
+   cursor: pointer;
+   user-select: none;
+   transition: scale 0.2s;
+}
+button:active { scale: 0.94; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.plain { color: black; background: white; border: 1px solid #ebebeb; }
+button.delete { background: var(--red); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-30); outline-offset: 2px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > b, .field > label { font-weight: 600; }
+
+input:not([type="radio"]), textarea {
+   width: 100%;
+   padding: 13px 18px;
+   border: 1px solid var(--accent-30);
+   border-radius: 15px;
+   font: inherit;
+   font-size: 1rem;
+   background: white;
+   resize: vertical;
+}
+input:focus, textarea:focus { outline: 3px solid var(--accent-10); border-color: var(--accent); }
+
+.posts { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.post { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--accent-10); border-radius: 15px; font-size: 0.875rem; cursor: pointer; }
+.post:has(input:checked) { border-color: var(--accent); background: var(--accent-10); }
+.post span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.bubble { padding: 12px 16px; border-radius: 18px; font-size: 0.875rem; background: var(--accent-10); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.copy { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 15px; background: var(--accent-10); }
+.copy code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.8rem; }
+.copy button { padding: 8px 14px; font-size: 0.85rem; }
+
+ol { padding-left: 22px; display: flex; flex-direction: column; gap: 14px; }
+ol li::marker { font-weight: 700; color: var(--accent); }
+ol .copy { margin-top: 6px; }
+summary { cursor: pointer; font-weight: 600; }
+details > :not(summary) { margin-top: 12px; }
+
+.person { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 10px 0; font-size: 0.875rem; border-bottom: 1px solid var(--accent-10); }
+.person:last-child { border-bottom: none; }
+.person .problem { width: 100%; }
+
+.policy h2 { margin-top: 10px; }
+
+@media (max-width: 500px) {
+   h1 { font-size: 1.9rem; }
+   .card { padding: 20px; border-radius: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
