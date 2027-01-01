@@ -21,6 +21,7 @@ test("a campaign for that post wins over one for all posts", () => {
 test("puts the link in, or adds it", () => {
    assert.equal(buildMessage("Here: {link}!", "L"), "Here: L!");
    assert.equal(buildMessage("Hi", "L"), "Hi\nL");
+   assert.equal(buildMessage("Get it: https://www.grxnd.app/download", "L"), "Get it: https://www.grxnd.app/download");
 });
 
 test("refuses a form with no word, or a message that's too long", () => {

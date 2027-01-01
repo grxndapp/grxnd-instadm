@@ -4,9 +4,9 @@ export const LINK = "{link}";
 export const DEFAULT_MESSAGE = `Hey! Here's Grxnd, the study app from the video: ${LINK}\n\nIt turns your subjects into a daily study plan, with notes and quizzes. Good luck with your exams!`;
 export const DEFAULT_PUBLIC_REPLY = "Just sent it to you! If you can't see it, check your message requests.";
 
-/** The message as it's sent. The link goes at the end if the message doesn't say where to put it. */
+/** The message as it's sent. The link goes at the end, unless the message says where to put it or already has one of its own. */
 export function buildMessage (message: string, link: string) {
-   const withPlace = message.includes(LINK) ? message : `${message.trim()}\n${LINK}`;
+   const withPlace = message.includes(LINK) || /https?:\/\/|\bwww\.|\bgrxnd\.app\b/i.test(message) ? message : `${message.trim()}\n${LINK}`;
    return withPlace.replaceAll(LINK, () => link);
 }
 
